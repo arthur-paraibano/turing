@@ -111,7 +111,7 @@
                             <shadedArtifactAttached>true</shadedArtifactAttached>
                             <artifactSet>
                                 <includes>
-                                    <include>com.viglet.turing:wc-commons:*</include>
+                                    <include>com.viglet.turing.connector:wc-commons:*</include>
                                 </includes>
                             </artifactSet>
                             <transformers>

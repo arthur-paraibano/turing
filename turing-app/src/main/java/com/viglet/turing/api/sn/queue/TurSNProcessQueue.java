@@ -210,9 +210,8 @@ public class TurSNProcessQueue {
     }
 
     private boolean index(TurSNJobItem turSNJobItem, TurSNSite turSNSite) {
-        Map<String, Object> attributes =
-                this.removeDuplicateTerms(turSNMergeProvidersProcess.mergeDocuments(turSNSite,
-                        getConsolidateResults(turSNJobItem), turSNJobItem.getLocale()));
+        Map<String, Object> attributes = this.removeDuplicateTerms(turSNMergeProvidersProcess.mergeDocuments(turSNSite,
+                getConsolidateResults(turSNJobItem), turSNJobItem.getLocale()));
         createMissingFields(turSNSite, turSNJobItem.getSpecs());
         return turSolrInstanceProcess
                 .initSolrInstance(turSNSite.getName(), turSNJobItem.getLocale())
@@ -227,7 +226,7 @@ public class TurSNProcessQueue {
 
     private void createMissingFields(TurSNSite turSNSite,
             List<TurSNJobAttributeSpec> turSNAttributeSpecs) {
-        turSNAttributeSpecs.forEach(spec -> {
+        Optional.ofNullable(turSNAttributeSpecs).orElseGet(ArrayList::new).forEach(spec -> {
             if (!turSNSiteFieldExtRepository.existsByTurSNSiteAndName(turSNSite, spec.getName())) {
                 final TurSNSiteField turSNSiteField = saveSiteField(turSNSite, spec);
                 saveFaceLocales(spec, saveSiteFieldExt(turSNSite, spec, turSNSiteField));

@@ -324,7 +324,7 @@ public class TurWCPluginProcess {
         String pageUrl = getUrlWithoutParameters(
                 !isHttpUrl(attr) && isNotMailUrl(attr) && isNotTelUrl(attr) ? this.website + attr
                         : attr);
-        String pageUrlNormalized = pageUrl.endsWith("/") ? removeLastChar(pageUrl) : pageUrl;
+        String pageUrlNormalized = sanitizeTrailingPunctuation(pageUrl);
         if (isNotMailUrl(attr) && isNotTelUrl(attr)) {
             try {
                 return URI.create(pageUrlNormalized).normalize().toString();
@@ -335,13 +335,26 @@ public class TurWCPluginProcess {
         return pageUrlNormalized;
     }
 
+    private static String sanitizeTrailingPunctuation(String url) {
+        String normalized = url;
+        while (normalized.endsWith("/:")) {
+            normalized = normalized.substring(0, normalized.length() - 2);
+        }
+        while (normalized.endsWith(":")) {
+            normalized = normalized.substring(0, normalized.length() - 1);
+        }
+        while (normalized.endsWith("/")) {
+            normalized = removeLastChar(normalized);
+        }
+        return normalized;
+    }
+
     private static String removeLastChar(String pageUrl) {
         return pageUrl.substring(0, pageUrl.length() - 1);
     }
 
     private Document getHTML(String url) throws IOException {
-        Connection connection =
-                Jsoup.connect(url).userAgent(userAgent).referrer(referrer).timeout(timeout);
+        Connection connection = Jsoup.connect(url).userAgent(userAgent).referrer(referrer).timeout(timeout);
         if (isBasicAuth()) {
             connection.header(AUTHORIZATION, "%s %s".formatted(BASIC, getBasicAuth()));
         }

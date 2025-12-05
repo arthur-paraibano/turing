@@ -1,15 +1,23 @@
 <project>
     <target name="prod">
         <exec executable="mvnw.cmd">
-            <arg value="package"/>
+            <arg value="package" />
         </exec>
-        <delete dir="dist/prod"/>
-        <mkdir dir="dist/prod/libs"/>
+        <delete dir="dist/prod" failonerror="false" />
+        <mkdir dir="dist/prod/libs" />
         <copy todir="dist/prod/">
-            <fileset dir="scripts/prod/"/>
+            <fileset dir="scripts/prod/" />
         </copy>
-        <copy file="target/wc-sample.jar" todir="dist/prod/libs/"/>
-        <get src="https://github.com/openturing/turing/releases/download/v2025.3.1/turing-web-crawler-plugin.jar" dest="dist/prod/libs/"/>
-        <get src="https://github.com/openturing/turing/releases/download/v2025.3.1/turing-connector.jar" dest="dist/prod/"/>
+        <copy file="target/wc-sample.jar" todir="dist/prod/libs/" />
+        <copy file="../wc-plugin/target/web-crawler-plugin.jar" todir="dist/prod/libs/" />
+        <get
+            src="https://repo1.maven.org/maven2/org/jsoup/jsoup/1.18.3/jsoup-1.18.3.jar"
+            dest="dist/prod/libs/" />
+        <get
+            src="https://repo1.maven.org/maven2/com/sezinkarli/random-user-agent-generator/1.3/random-user-agent-generator-1.3.jar"
+            dest="dist/prod/libs/" />
+        <get
+            src="https://github.com/openturing/turing/releases/download/v2025.3.17/turing-connector.jar"
+            dest="dist/prod/" />
     </target>
 </project>

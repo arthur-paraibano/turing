@@ -1,21 +1,24 @@
 {
   "sources": [
     {
-      "id": "c82ef7b6-cfcd-4e11-8af4-dc9f7e61c920",
-      "locale": "en_US",
-      "url": "https://openviglet.github.io/turing",
+      "id": "",
+      "locale": "pt",
+      "url": "https://pt.wikipedia.org",
       "turSNSites": [
-        "sample"
+        "Wikipedia"
+      ],
+      "startingPoints": [
+        "/wiki/Wikip%C3%A9dia:P%C3%A1gina_principal"
       ],
       "allowUrls": [
-        "/"
+        "/wiki/*"
       ],
       "notAllowUrls": [],
       "notAllowExtensions": [],
       "attributes": [
         {
           "name": "site",
-          "text": "Turing Site"
+          "text": "Wikipedia Site"
         },
         {
           "name": "id",

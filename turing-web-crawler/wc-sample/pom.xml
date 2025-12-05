@@ -10,16 +10,16 @@
     <description>Turing Web Crawler - Sample Custom Connector</description>
     <properties>
         <revision>2025.3.1</revision>
-        <turing.version>6eea13d91d</turing.version>
+        <turing.webcrawler.version>2025.3.65</turing.webcrawler.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
     </properties>
     <dependencies>
         <dependency>
-            <groupId>com.github.openturing.turing</groupId>
+            <groupId>com.viglet.turing.connector</groupId>
             <artifactId>wc-commons</artifactId>
-            <version>${turing.version}</version>
+            <version>${turing.webcrawler.version}</version>
         </dependency>
         <dependency>
             <groupId>org.jsoup</groupId>
